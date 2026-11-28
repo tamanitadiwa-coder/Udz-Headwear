@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Udz Headwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: streetwear drop, quiet and editorial — photos talk, words stay short.
+   IDEA: a shop counter grid — thin ruled cells, a split product sheet like a catalogue page.
+   PICTURE: black crest cap hero; product sheet with big photo left, big name right.
+   COLOUR+TYPE: bone / near-black, viper-brown stamp, royal blue action; Anton titles, Archivo text.
+   LAYOUT: header, hero, ruled grid, lookbook, stock desk, footer; product sheet + bag as overlays. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f0ea,#0f0e0d);--cell:light-dark(#e9e5de,#191716);--ink:light-dark(#141210,#f1ede6);--mute:light-dark(#6b645c,#a59d93);--line:light-dark(#d4ccc0,#2e2a27);--blue:#1f4fd6;--low:light-dark(#9a4a00,#ffb469);--out:light-dark(#a3261b,#ff8a7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,44px)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(32px,5vw,72px) 0}
+.lnk{min-height:44px;display:inline-flex;align-items:center;font-weight:500;text-decoration:none}
+.blk{min-height:52px;width:100%;background:var(--ink);color:var(--bg);font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.blk.blue{background:var(--blue);color:#fff}
+.blk.out{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.blk:disabled{opacity:.35;cursor:not-allowed}
+small,.mute{font-size:13px;color:var(--mute)}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:4px;background:#fff}
+.brand b{font-family:Anton,sans-serif;font-weight:400;font-size:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(76vh,680px);background:#0c0c0c;color:#f1ede6}
+.hero .t{padding:clamp(28px,5vw,72px) max(4vw,16px);display:flex;flex-direction:column;justify-content:flex-end;gap:22px}
+.hero h1{font-size:clamp(64px,9vw,124px)}
+.hero .blk{width:auto;padding:0 28px;background:#f1ede6;color:#0c0c0c;align-self:flex-start;text-decoration:none}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.seal{position:absolute;z-index:1;right:18px;bottom:18px;width:84px;height:84px;border-radius:50%;background:#fff;padding:6px;transform:rotate(-8deg)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.tabs{display:flex;gap:18px}
+.tabs button{min-height:44px;font-weight:500;color:var(--mute)}
+.tabs button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left;display:flex;flex-direction:column}
+.cell .im{position:relative;aspect-ratio:4/5;background:var(--cell);overflow:hidden}
+.cell img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cell:hover img{transform:scale(1.035)}
+.cell .m{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font-weight:600;font-size:15px}
+.cell .m span:last-child,.price{white-space:nowrap}
+.flag{position:absolute;left:10px;top:10px;font-size:13px;font-weight:600;background:var(--bg);padding:3px 8px}
+.flag.low{color:var(--low)}.flag.out{background:var(--ink);color:var(--bg)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--line);flex:none}
+.look{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory}
+.look figure{flex:0 0 clamp(220px,26vw,320px);margin:0;scroll-snap-align:start;aspect-ratio:3/4}
+.look img{width:100%;height:100%;object-fit:cover}
+.arrows{display:flex;gap:4px}.arrows button{width:44px;height:44px;border:1px solid var(--line);font-size:18px}
+table{width:100%;border-collapse:collapse;border-top:1px solid var(--line)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}td.n{text-align:right}
+.si{width:80px;min-height:44px;padding:0 10px;border:1px solid var(--line);background:var(--bg);font-size:16px;text-align:right}
+.low{color:var(--low)}.out{color:var(--out)}
+footer{background:#0c0c0c;color:#a9a196;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer b{color:#f1ede6}
+/* product sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:none}
+.sheet.on{display:block}
+.pv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:calc(100vh - 60px)}
+.pv .l{background:var(--cell);display:flex;flex-direction:column;position:sticky;top:0;align-self:start;height:calc(100vh - 60px)}
+.gal{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.thumbs{display:flex;gap:2px;padding:2px;background:var(--bg)}
+.thumbs button{width:72px;height:72px;opacity:.45}.thumbs button[aria-current=true]{opacity:1;outline:1px solid var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pv .r{padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:18px;max-width:560px}
+.pv h3{font-size:clamp(44px,6vw,76px)}
+.pv .price{font-size:26px;font-weight:500}
+.cols{border-top:1px solid var(--line)}
+.col{width:100%;min-height:46px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-weight:500;text-align:left}
+.col[aria-pressed=true]{font-weight:700}.col[aria-pressed=true]::after{content:"●";margin-left:6px;font-size:10px}
+.col small{margin-left:auto}
+.qty{display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.qty button{width:44px;height:44px;font-size:24px}.qty button:disabled{opacity:.25}
+.qty span{font-size:20px;min-width:20px;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.rel{padding:28px 0 40px}
+.rel .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+/* bag + checkout */
+.scrim{position:fixed;inset:0;background:#0008;z-index:55;display:none}.scrim.on{display:block}
+.bag{position:fixed;z-index:60;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--bg);transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.bag.on{transform:none}
+.bh{display:flex;justify-content:space-between;align-items:center;padding:0 20px;height:60px;border-bottom:1px solid var(--line)}
+.lines{flex:1;overflow:auto;padding:0 20px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center;font-size:15px}
+.line img{width:64px;height:80px;object-fit:cover}
+.line .qty{gap:6px;border:0;padding:0}.line .qty button{width:36px;height:36px;font-size:18px}.line .qty span{font-size:15px}
+.bf{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sum{display:flex;justify-content:space-between;font-weight:600}
+.co{max-width:520px;margin:0 auto;padding:28px max(4vw,16px) 48px;display:grid;gap:14px}
+.co h3{font-size:40px}
+.steps{display:flex;gap:14px;font-size:13px;color:var(--mute)}.steps b{color:var(--ink)}
+.f{display:grid;gap:12px}
+.f input{width:100%;min-height:50px;padding:0 2px;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:16px;border-radius:0}
+.f input:focus{outline:0;border-color:var(--ink)}
+.opt{display:flex;gap:10px;align-items:center;min-height:50px;border-bottom:1px solid var(--line);font-weight:500}
+.opt input{width:18px;height:18px;min-height:0}.opt span{margin-left:auto}
+.card{background:#141210;color:#f1ede6;padding:18px;display:grid;gap:6px}
+.card input{color:#fff;border-color:#ffffff40}
+.err{color:var(--out);font-size:14px;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 18px;z-index:70;transition:transform .3s;font-weight:500;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:780px){.hero,.pv{grid-template-columns:1fr}.hero .ph{min-height:58vh;order:-1}.pv .l{position:static;height:auto}.gal{flex:none;height:min(125vw,78vh)}.navl{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="Udz The Viper logo"><b>UDZ</b></a>
+  <a class="lnk navl" href="#shop">Shop</a><a class="lnk navl" href="#lookbook">Lookbook</a>
+  <button class="lnk" id="openBag">Bag (<span id="cc">0</span>)</button>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="t"><h1>Own your crown.</h1><a class="blk" href="#shop">Shop ↗</a></div>
+  <div class="ph"><img src="img/black-cap.jpg" alt="Black Viper Crest camp cap"><img class="seal" src="img/logo.png" alt=""></div>
+</section>
+
+<section class="band" id="shop"><div class="wrap">
+  <div class="head"><h2>Shop</h2><div class="tabs" id="tabs"></div></div>
+  <div class="grid" id="grid"></div>
+  <p class="mute" style="margin-top:10px">Demo prices and stock.</p>
+</div></section>
+
+<section class="band" id="lookbook" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Lookbook</h2><div class="arrows"><button id="lp" aria-label="Previous">←</button><button id="ln" aria-label="Next">→</button></div></div>
+  <div class="look" id="look"></div>
+</div></section>
+
+<section class="band" id="stock" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><h2>Stock</h2><span class="mute">Owner view. Edits update the shop live.</span></div><button class="lnk" id="reset" style="text-decoration:underline">Reset demo</button></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Item</th><th>Colour</th><th class="n">Qty</th></tr></thead><tbody id="desk"></tbody></table></div>
+</div></section>
+
+<footer><div class="wrap"><span><b>UDZ HEADWEAR</b> · Own your crown</span><span>Website by <b>TAMANY.TECH</b></span></div></footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Product"></div>
+<div class="sheet" id="co" role="dialog" aria-modal="true" aria-label="Checkout"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="bag" id="bag" aria-label="Bag"><div class="bh"><b>Bag</b><button class="lnk" data-x="bag">Close ✕</button></div><div class="lines" id="lines"></div><div class="bf" id="bf"></div></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const C={pink:'#f06aa6',maroon:'#9b2a2a',olive:'#6b7046',black:'#141414',blue:'#1f4fd6',white:'#f7f7f4'};
+const P=[
+ {id:'crest',name:'Viper Crest Cap',cat:'caps',price:450,d:'Nylon camp cap. Embroidered crest. Buckle strap.',v:[{c:'Pink',k:'pink',img:['pink-cap'],s:6},{c:'Maroon',k:'maroon',img:['maroon-cap'],s:0},{c:'Olive',k:'olive',img:['olive-cap','olive-top','olive-flowers'],s:10},{c:'Black',k:'black',img:['black-cap'],s:2}]},
+ {id:'emblem',name:'Emblem Cap',cat:'caps',price:450,d:'Camp cap. Own Your Crown emblem.',v:[{c:'Royal blue',k:'blue',img:['blue-emblem','blue-lounge'],s:8},{c:'Black',k:'black',img:['black-emblem'],s:4}]},
+ {id:'script',name:'Crown Script Cap',cat:'caps',price:480,d:'Own Your Crown stitched across the back.',v:[{c:'Royal blue',k:'blue',img:['blue-back'],s:5},{c:'Olive',k:'olive',img:['olive-back'],s:1}]},
+ {id:'wordmark',name:'The Viper Cap',cat:'caps',price:420,d:'Cotton camp cap. THE VIPER wordmark.',v:[{c:'Black',k:'black',img:['viper-cap'],s:7}]},
+ {id:'slouch',name:'Crest Slouch Beanie',cat:'beanies',price:380,d:'Oversized fleece. Crest badge. Safety pin.',v:[{c:'Pink',k:'pink',img:['pink-beanie'],s:9},{c:'White',k:'white',img:['white-beanie'],s:3},{c:'Black',k:'black',img:['black-beanie'],s:5}]},
+ {id:'slouch-wm',name:'The Viper Beanie',cat:'beanies',price:350,d:'Oversized fleece. THE VIPER print.',v:[{c:'Black',k:'black',img:['viper-beanie'],s:4}]}
+];
+const LOOK=['pink-cap','olive-flowers','blue-lounge','maroon-cap','black-beanie','olive-top','black-emblem','blue-emblem'];
+const START=JSON.stringify(P.map(p=>p.v.map(v=>v.s)));
+const R=n=>'R'+n.toLocaleString('en-ZA'),$=id=>document.getElementById(id),im=k=>'img/'+k+'.jpg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return JSON.parse(localStorage.getItem('udz-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('udz-'+k,JSON.stringify(v))}catch(e){}}};
+const sv=store.get('stock');if(sv&&sv.length===P.length)P.forEach((p,i)=>p.v.forEach((v,j)=>{if(sv[i]&&typeof sv[i][j]==='number')v.s=sv[i][j]}));
+const find=(pid,vi)=>{const p=P.find(x=>x.id===pid);return p&&p.v[vi]?{p,v:p.v[vi]}:null};
+let bag=(store.get('cart')||[]).filter(l=>find(l.pid,l.vi)),tab='all',cur={},order={};
+const inBag=(pid,vi)=>bag.filter(l=>l.pid===pid&&l.vi===vi).reduce((a,l)=>a+l.q,0);
+const tot=p=>p.v.reduce((a,v)=>a+v.s,0);
+const lv=s=>s<=0?'out':s<=3?'low':'';
+const st=s=>s<=0?'Sold out':s<=3?s+' left':'In stock';
+const save=()=>{store.set('stock',P.map(p=>p.v.map(v=>v.s)));store.set('cart',bag)};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)};
+const cell=p=>{const t=tot(p);const f=lv(t);return `<button class="cell" data-p="${p.id}"><div class="im"><img loading="lazy" src="${im((p.v.find(v=>v.s>0)||p.v[0]).img[0])}" alt="${p.name}">${f?`<span class="flag ${f}">${st(t)}</span>`:''}</div><div class="m"><span>${p.name}</span><span>${R(p.price)}</span></div></button>`};
+
+function tabs(){$('tabs').innerHTML=[['all','All'],['caps','Caps'],['beanies','Beanies']].map(([k,t])=>`<button data-t="${k}" aria-pressed="${tab===k}">${t}</button>`).join('')}
+function grid(){$('grid').innerHTML=P.filter(p=>tab==='all'||p.cat===tab).map(cell).join('')}
+function desk(){$('desk').innerHTML=P.flatMap((p,i)=>p.v.map((v,j)=>`<tr><td>${p.name}</td><td><span class="dot" style="background:${C[v.k]}"></span> ${v.c} <small class="${lv(v.s)}">${v.s<=3?st(v.s):''}</small></td><td class="n"><input class="si" type="number" min="0" max="999" value="${v.s}" data-i="${i}" data-j="${j}" aria-label="${p.name} ${v.c} stock"></td></tr>`)).join('')}
+$('look').innerHTML=LOOK.map(k=>`<figure><img loading="lazy" src="${im(k)}" alt="Udz Headwear lookbook"></figure>`).join('');
+
+const scrim=on=>$('scrim').classList.toggle('on',on);
+function closeAll(){['sheet','co'].forEach(i=>$(i).classList.remove('on'));$('bag').classList.remove('on');scrim(false);document.body.style.overflow=''}
+function show(id){$(id).classList.add('on');$(id).scrollTop=0;document.body.style.overflow='hidden'}
+
+function product(id){const p=P.find(x=>x.id===id);const vi=p.v.findIndex(v=>v.s>0);cur={p,vi:vi<0?0:vi,q:1,ix:0};sheet();show('sheet')}
+function sheet(){const {p,vi,q,ix}=cur,v=p.v[vi],av=Math.max(0,v.s-inBag(p.id,vi)),qq=Math.min(q,Math.max(av,1));
+ $('sheet').innerHTML=`<header><div class="wrap bar"><button class="lnk" data-x="sheet">← Shop</button><span style="margin-right:auto"></span><button class="lnk" data-bag>Bag (${bag.reduce((a,l)=>a+l.q,0)})</button></div></header>
+ <div class="pv"><div class="l"><div class="gal" id="gal">${v.img.map(k=>`<img src="${im(k)}" alt="${p.name}, ${v.c}">`).join('')}</div>
+ ${v.img.length>1?`<div class="thumbs">${v.img.map((k,i)=>`<button data-ix="${i}" aria-current="${i===ix}" aria-label="Photo ${i+1}"><img src="${im(k)}" alt=""></button>`).join('')}</div>`:''}</div>
+ <div class="r"><h3>${p.name}</h3><div class="price">${R(p.price)}</div><p style="margin:0">${p.d}</p>
+ <div class="cols">${p.v.map((x,i)=>`<button class="col" data-v="${i}" aria-pressed="${i===vi}"><span class="dot" style="background:${C[x.k]}"></span>${x.c}<small class="${lv(x.s)}">${st(x.s)}</small></button>`).join('')}</div>
+ <div class="qty"><button data-q="-1" ${qq<=1?'disabled':''} aria-label="Less">−</button><span>${qq}</span><button data-q="1" ${qq>=av?'disabled':''} aria-label="More">+</button><small style="margin-left:auto">${inBag(p.id,vi)?inBag(p.id,vi)+' in bag':''}</small></div>
+ <div class="two"><button class="blk" data-buy ${av<=0?'disabled':''}>${v.s<=0?'Sold out':'Buy now'}</button><button class="blk out" data-add ${av<=0?'disabled':''}>Add to bag ↗</button></div></div></div>
+ <div class="wrap rel"><b>More</b><div class="grid" style="margin-top:12px">${P.filter(x=>x.id!==p.id).slice(0,4).map(cell).join('')}</div></div>`;
+ const g=$('gal');g.onscroll=()=>{const i=Math.round(g.scrollLeft/g.clientWidth);if(i!==cur.ix){cur.ix=i;$('sheet').querySelectorAll('[data-ix]').forEach(b=>b.setAttribute('aria-current',+b.dataset.ix===i))}}}
+function add(){const {p,vi,q}=cur,n=Math.min(q,p.v[vi].s-inBag(p.id,vi));if(n<=0)return false;const l=bag.find(x=>x.pid===p.id&&x.vi===vi);l?l.q+=n:bag.push({pid:p.id,vi,q:n});save();renderBag();cur.q=1;sheet();toast('Added to bag');return true}
+
+const sub=()=>bag.reduce((a,l)=>a+find(l.pid,l.vi).p.price*l.q,0),fee=m=>m==='collect'||sub()>=1000?0:99;
+function renderBag(){$('cc').textContent=bag.reduce((a,l)=>a+l.q,0);
+ if(!bag.length){$('lines').innerHTML='<p class="mute" style="text-align:center;padding:40px 0">Empty.</p>';$('bf').innerHTML='';return}
+ $('lines').innerHTML=bag.map((l,i)=>{const {p,v}=find(l.pid,l.vi);return `<div class="line"><img src="${im(v.img[0])}" alt=""><div><b>${p.name}</b><br><small>${v.c}</small><div class="qty"><button data-lq="${i}" data-d="-1" aria-label="Less">−</button><span>${l.q}</span><button data-lq="${i}" data-d="1" ${l.q>=v.s?'disabled':''} aria-label="More">+</button></div></div><div style="text-align:right"><span class="price">${R(p.price*l.q)}</span><br><button class="lnk mute" data-rm="${i}" style="min-height:36px;text-decoration:underline">Remove</button></div></div>`}).join('');
+ $('bf').innerHTML=`<div class="sum"><span>Subtotal</span><span>${R(sub())}</span></div><small>${sub()>=1000?'Free delivery':'Free delivery from R1 000'}</small><button class="blk blue" data-checkout>Checkout</button>`}
+
+function checkout(step){const b=$('co'),top=`<header><div class="wrap bar"><button class="lnk" data-x="co">← Shop</button></div></header>`,steps=n=>`<div class="steps">${['Details','Pay','Done'].map((s,i)=>i+1===n?`<b>${s}</b>`:`<span>${s}</span>`).join('')}</div>`;
+ if(step===1){b.innerHTML=`${top}<div class="co">${steps(1)}<h3>Details</h3><form class="f" id="f1">
+ <input id="nm" required placeholder="Full name" autocomplete="name" value="${esc(order.nm||'')}"><input id="em" type="email" required placeholder="Email" autocomplete="email" value="${esc(order.em||'')}"><input id="ph" type="tel" required placeholder="Phone" autocomplete="tel" value="${esc(order.ph||'')}">
+ <label class="opt"><input type="radio" name="m" value="courier" ${order.m!=='collect'?'checked':''}>Courier<span>${sub()>=1000?'Free':'R99'}</span></label><label class="opt"><input type="radio" name="m" value="collect" ${order.m==='collect'?'checked':''}>Collect, Cape Town<span>Free</span></label>
+ <div class="f" id="addr"><input id="ad" placeholder="Street address" autocomplete="street-address" value="${esc(order.ad||'')}"><div class="two"><input id="ct" placeholder="City" autocomplete="address-level2" value="${esc(order.ct||'')}"><input id="pc" placeholder="Postal code" inputmode="numeric" autocomplete="postal-code" value="${esc(order.pc||'')}"></div></div>
+ <button class="blk">Continue</button></form></div>`;
+  const tg=()=>{const c=b.querySelector('input[name=m]:checked').value==='collect';$('addr').style.display=c?'none':'grid';['ad','ct','pc'].forEach(i=>$(i).required=!c)};b.querySelectorAll('input[name=m]').forEach(r=>r.onchange=tg);tg();
+  $('f1').onsubmit=e=>{e.preventDefault();order={...order,m:b.querySelector('input[name=m]:checked').value};['nm','em','ph','ad','ct','pc'].forEach(k=>order[k]=$(k).value.trim());checkout(2)}}
+ if(step===2){const t=sub()+fee(order.m);b.innerHTML=`${top}<div class="co">${steps(2)}<h3>Pay ${R(t)}</h3>
+ <small>${bag.map(l=>{const {p,v}=find(l.pid,l.vi);return `${l.q} × ${p.name}, ${v.c}`}).join('<br>')}<br>Delivery: ${fee(order.m)?R(fee(order.m)):'Free'}</small>
+ <form class="f" id="f2"><div class="card f"><input id="cn" inputmode="numeric" autocomplete="cc-number" placeholder="Card number" required><div class="two"><input id="ex" placeholder="MM/YY" autocomplete="cc-exp" required><input id="cv" inputmode="numeric" placeholder="CVV" autocomplete="cc-csc" required></div></div>
+ <small>Demo: no real payment. Live site uses Yoco or PayFast.</small><div class="err" id="e2"></div><button class="blk blue" id="pay">Pay ${R(t)}</button></form></div>`;
+  $('cn').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,16).replace(/(\d{4})(?=\d)/g,'$1 ')};
+  $('f2').onsubmit=e=>{e.preventDefault();if($('cn').value.replace(/\D/g,'').length<12){$('e2').textContent='Check card number.';return}
+   const sh=bag.find(l=>l.q>find(l.pid,l.vi).v.s);if(sh){const {p,v}=find(sh.pid,sh.vi);$('e2').textContent=`Only ${v.s} ${p.name} (${v.c}) left.`;return}
+   $('pay').disabled=true;$('pay').textContent='Processing…';setTimeout(()=>{bag.forEach(l=>find(l.pid,l.vi).v.s-=l.q);order.no='UDZ-'+Math.floor(10000+Math.random()*89999);order.t=t;bag=[];save();renderBag();grid();desk();checkout(3)},1100)}}
+ if(step===3)b.innerHTML=`${top}<div class="co" style="text-align:center;justify-items:center">${steps(3)}<img src="img/logo.png" alt="" style="width:88px;background:#fff"><h3>Crown secured.</h3><p style="margin:0">${order.no} · ${R(order.t)}</p><button class="blk" data-x="co" style="max-width:260px">Back to shop</button></div>`;
+ if(!$('co').classList.contains('on')){$('bag').classList.remove('on');scrim(false);show('co')}}
+
+document.addEventListener('click',e=>{if(e.target===$('scrim')){closeAll();return}const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.x){if(d.x==='bag'){$('bag').classList.remove('on');scrim(false)}else{$(d.x).classList.remove('on');if(!$('sheet').classList.contains('on')&&!$('co').classList.contains('on'))document.body.style.overflow=''}}
+ else if(d.t){tab=d.t;tabs();grid()}
+ else if(d.p){product(d.p)}
+ else if(d.v){cur.vi=+d.v;cur.q=1;cur.ix=0;sheet()}
+ else if(d.ix){cur.ix=+d.ix;const g=$('gal');g.scrollTo({left:g.clientWidth*cur.ix,behavior:'smooth'})}
+ else if(d.q){cur.q=Math.max(1,cur.q+ +d.q);sheet()}
+ else if('add' in d)add();
+ else if('buy' in d){if(add()||bag.length)checkout(1)}
+ else if(t.id==='openBag'||'bag' in d){renderBag();$('bag').classList.add('on');scrim(true)}
+ else if(d.lq){const l=bag[+d.lq];l.q=Math.min(find(l.pid,l.vi).v.s,l.q+ +d.d);if(l.q<=0)bag.splice(+d.lq,1);save();renderBag()}
+ else if(d.rm){bag.splice(+d.rm,1);save();renderBag()}
+ else if('checkout' in d)checkout(1);
+ else if(t.id==='reset'){JSON.parse(START).forEach((a,i)=>a.forEach((s,j)=>P[i].v[j].s=s));bag=[];save();grid();desk();renderBag();toast('Demo reset')}
+ else if(t.id==='lp'||t.id==='ln'){const L=$('look');L.scrollBy({left:(t.id==='ln'?1:-1)*L.firstElementChild.offsetWidth,behavior:'smooth'})}});
+$('desk').addEventListener('change',e=>{const {i,j}=e.target.dataset;if(i==null)return;const v=Math.max(0,Math.min(999,parseInt(e.target.value)||0));P[i].v[j].s=v;bag.forEach(l=>{if(l.pid===P[i].id&&l.vi==j)l.q=Math.min(l.q,v)});bag=bag.filter(l=>l.q>0);save();grid();desk();renderBag();toast(`${P[i].name}, ${P[i].v[j].c}: ${v}`)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+tabs();grid();desk();renderBag();
+}
+</script>
+</body>
+</html>
